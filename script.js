@@ -387,8 +387,7 @@ const setupAnalyticsConsent = () => {
   consentBanner.setAttribute("aria-labelledby", "analytics-consent-title");
   consentBanner.innerHTML = `
     <div class="analytics-consent-copy">
-      <h2 id="analytics-consent-title">Analytics Cookies</h2>
-      <p>We use optional analytics technologies to understand how visitors use our website and improve the experience. You can accept or reject analytics without affecting website functionality.</p>
+      <p id="analytics-consent-title">We use optional analytics cookies to improve this site.</p>
     </div>
     <div class="analytics-consent-actions">
       <button type="button" class="analytics-consent-choice" data-consent-accept>Accept Analytics</button>
@@ -396,6 +395,12 @@ const setupAnalyticsConsent = () => {
       <a href="privacy.html">Privacy Policy</a>
     </div>
   `;
+  if (!document.getElementById("analytics-consent-slim")) {
+    const slim = document.createElement("style");
+    slim.id = "analytics-consent-slim";
+    slim.textContent = ".analytics-consent{left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;padding:10px 20px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;flex-wrap:wrap!important;box-shadow:0 -2px 12px rgba(0,0,0,.08)!important}.analytics-consent[hidden]{display:none!important}.analytics-consent p{margin:0!important;font-size:13px!important;line-height:1.4!important}.analytics-consent-actions{display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;flex-wrap:nowrap!important}.analytics-consent-choice{padding:6px 14px!important;font-size:13px!important;min-height:0!important}.analytics-consent-actions a{font-size:12px!important}";
+    document.head.append(slim);
+  }
   document.body.append(consentBanner);
 
   const acceptButton = consentBanner.querySelector("[data-consent-accept]");
