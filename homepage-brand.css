@@ -190,3 +190,28 @@
 .next-steps span { display:block; color:#4f6670; font-size:13px; line-height:1.45; }
 @media (max-width:1000px){ .effect-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:640px){ .effect-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .next-steps { grid-template-columns:1fr; } }
+
+/* 1209 passive acquisition: audience doors, clickable images, catalog form */
+.hero-visual-link,.card-image-link{display:block;color:inherit}
+.hero-visual-link:focus-visible,.card-image-link:focus-visible,.door-card:focus-visible{outline:3px solid #1684d8;outline-offset:3px}
+.audience-doors{padding:8px 0 28px}
+.door-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door-card{display:block;padding:22px 24px;border:1px solid #dce5e7;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 4px 18px rgba(38,62,67,.06);transition:transform .15s ease,box-shadow .15s ease}
+.door-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(38,62,67,.12)}
+.door-card h2{margin:4px 0 6px;font-size:1.35rem;line-height:1.25}
+.door-card p{margin:0 0 10px}
+.door-card .brand-kicker{margin-bottom:2px}
+.catalog-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.catalog-form{display:grid;gap:12px;padding:22px;border:1px solid #dce5e7;border-radius:14px;background:#fff}
+.catalog-form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.catalog-form input[type=email],.catalog-form input[type=text],.catalog-form select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c5d2d5;border-radius:8px;font:inherit;box-sizing:border-box;background:#fff}
+.catalog-status{margin:0;font-weight:600;color:#245c58}
+.catalog-status:empty{display:none}
+.catalog-note,.catalog-alt{margin:0;font-size:.9rem;color:#566}
+@media (max-width:760px){
+  .door-grid,.catalog-grid{grid-template-columns:1fr}
+  .audience-doors{padding:0 0 20px}
+  .door-card{padding:18px}
+  #why .brand-card-grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  #why .brand-card-grid>.brand-card{flex:0 0 82%;scroll-snap-align:start}
+}
