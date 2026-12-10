@@ -2,6 +2,8 @@
   "redirects": [
     { "source": "/magnetic-marble-run-manufacturer.html", "destination": "/magnetic-marble-run.html", "permanent": true },
     { "source": "/magnetic-marble-run-wholesale.html", "destination": "/magnetic-marble-run.html", "permanent": true },
-    { "source": "/magnetic-ball-run-comparison.html", "destination": "/magnetic-marble-run.html", "permanent": true }
+    { "source": "/magnetic-ball-run-comparison.html", "destination": "/magnetic-marble-run.html", "permanent": true },
+    { "source": "/magnetic-tiles-sample-order.html", "destination": "/moq-samples-guide.html", "permanent": true },
+    { "source": "/magnetic-tile-sample-inspection-checklist.html", "destination": "/moq-samples-guide.html", "permanent": true }
   ]
 }
