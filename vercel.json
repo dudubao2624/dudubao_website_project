@@ -1,15 +1,65 @@
 {
   "redirects": [
-    { "source": "/magnetic-marble-run-manufacturer.html", "destination": "/magnetic-marble-run.html", "permanent": true },
-    { "source": "/magnetic-marble-run-wholesale.html", "destination": "/magnetic-marble-run.html", "permanent": true },
-    { "source": "/magnetic-ball-run-comparison.html", "destination": "/magnetic-marble-run.html", "permanent": true },
-    { "source": "/magnetic-tiles-sample-order.html", "destination": "/moq-samples-guide.html", "permanent": true },
-    { "source": "/magnetic-tile-sample-inspection-checklist.html", "destination": "/moq-samples-guide.html", "permanent": true },
-    { "source": "/en71-ce-documentation.html", "destination": "/quality-certification.html", "permanent": true },
-    { "source": "/en71-for-magnetic-tiles.html", "destination": "/quality-certification.html", "permanent": true },
-    { "source": "/magnetic-tile-safety-documents.html", "destination": "/quality-certification.html", "permanent": true },
-    { "source": "/magnetic-tiles-safety-testing-guide.html", "destination": "/quality-certification.html", "permanent": true },
-    { "source": "/private-label-magnetic-tiles-checklist.html", "destination": "/packaging-artwork-guide.html", "permanent": true },
-    { "source": "/private-label-magnetic-tiles-development.html", "destination": "/packaging-artwork-guide.html", "permanent": true }
-  ]
+    {
+      "source": "/magnetic-marble-run-manufacturer.html",
+      "destination": "/magnetic-marble-run.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-marble-run-wholesale.html",
+      "destination": "/magnetic-marble-run.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-ball-run-comparison.html",
+      "destination": "/magnetic-marble-run.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-tiles-sample-order.html",
+      "destination": "/moq-samples-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-tile-sample-inspection-checklist.html",
+      "destination": "/moq-samples-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/en71-ce-documentation.html",
+      "destination": "/quality-certification.html",
+      "permanent": true
+    },
+    {
+      "source": "/en71-for-magnetic-tiles.html",
+      "destination": "/quality-certification.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-tile-safety-documents.html",
+      "destination": "/quality-certification.html",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-tiles-safety-testing-guide.html",
+      "destination": "/quality-certification.html",
+      "permanent": true
+    },
+    {
+      "source": "/private-label-magnetic-tiles-checklist.html",
+      "destination": "/packaging-artwork-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/private-label-magnetic-tiles-development.html",
+      "destination": "/packaging-artwork-guide.html",
+      "permanent": true
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "main": true
+    }
+  }
 }
