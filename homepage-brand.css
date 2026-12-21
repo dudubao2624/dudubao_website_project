@@ -196,6 +196,7 @@
 .hero-visual-link:focus-visible,.card-image-link:focus-visible,.door-card:focus-visible{outline:3px solid #1684d8;outline-offset:3px}
 .audience-doors{padding:8px 0 28px}
 .door-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door-grid.door-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .door-card{display:block;padding:22px 24px;border:1px solid #dce5e7;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 4px 18px rgba(38,62,67,.06);transition:transform .15s ease,box-shadow .15s ease}
 .door-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(38,62,67,.12)}
 .door-card h2{margin:4px 0 6px;font-size:1.35rem;line-height:1.25}
@@ -209,7 +210,7 @@
 .catalog-status:empty{display:none}
 .catalog-note,.catalog-alt{margin:0;font-size:.9rem;color:#566}
 @media (max-width:760px){
-  .door-grid,.catalog-grid{grid-template-columns:1fr}
+  .door-grid,.door-grid.door-grid-3,.catalog-grid{grid-template-columns:1fr}
   .audience-doors{padding:0 0 20px}
   .door-card{padding:18px}
   #why .brand-card-grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
