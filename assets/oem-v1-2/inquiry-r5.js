@@ -775,6 +775,19 @@ if (form && statusMessage) {
     formData.set("inquiry-reference", reference);
     formData.set("_subject", `New DUDUBAO inquiry [${reference}]`);
     formData.set("_url", `${window.location.origin}${window.location.pathname}`);
+    try {
+      const trail = JSON.parse(window.sessionStorage.getItem("dudubao_visit_trail_v1") || "null");
+      const here = window.location.pathname || "/";
+      let source = "direct";
+      try {
+        const r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.hostname !== window.location.hostname) source = r.hostname;
+      } catch {}
+      const pages = trail && Array.isArray(trail.pages) ? trail.pages.slice() : [];
+      if (pages[pages.length - 1] !== here) pages.push(here);
+      formData.set("came-from", trail && trail.source ? trail.source : source);
+      formData.set("pages-viewed", pages.slice(-20).join(" > "));
+    } catch {}
 
     inquiryInFlight = true;
     const timeoutId = window.setTimeout(() => controller.abort(), requestTimeoutMs);
