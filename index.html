@@ -190,7 +190,7 @@
 <input type="hidden" name="_subject" value="DUDUBAO catalog request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
 <label>Email<input type="email" name="email" placeholder="name@company.com" autocomplete="email" required></label>
 <label>Country / region<input type="text" name="country" placeholder="Your country" autocomplete="country-name" required></label>
-<label>I am a<select name="business-type" required><option value="">Select</option><option>Toy shop / online store</option><option>Distributor / wholesaler</option><option>Brand owner (OEM / private label)</option><option>Education / STEM</option><option>Other</option></select></label>
+<label>I am a<select name="business-type" required><option value="">Select</option><option>Toy shop / online store</option><option>Distributor / wholesaler</option><option>Brand owner (OEM / private label)</option><option>Education / STEM</option><option>Other</option></select></label><label>Do you sell magnetic tiles now? (optional)<select name="magnetic-tile-sales"><option value="">Select</option><option value="Not yet - launching a new brand or product">Not yet – launching a new brand or product</option><option value="Yes - under 5,000 sets a year">Yes – under 5,000 sets a year</option><option value="Yes - 5,000+ sets a year">Yes – 5,000+ sets a year</option></select></label>
 <button class="button primary" type="submit">Send me the catalog</button>
 <p class="catalog-status" data-catalog-status role="status" aria-live="polite"></p>
 <p class="catalog-note">We use your details only to reply to you. <a href="privacy.html">Privacy</a></p>
@@ -411,6 +411,7 @@
   <option value="other">Other</option>
 </select>
 </label>
+<label>Do you sell magnetic tiles now?<select name="magnetic-tile-sales" required><option value="">Select</option><option value="Not yet - launching a new brand or product">Not yet – launching a new brand or product</option><option value="Yes - under 5,000 sets a year">Yes – under 5,000 sets a year</option><option value="Yes - 5,000+ sets a year">Yes – 5,000+ sets a year</option></select></label>
 <label>Brief requirements
 <textarea name="message" rows="3" placeholder="Tell us which product you need and how we can help."></textarea>
             </label>
