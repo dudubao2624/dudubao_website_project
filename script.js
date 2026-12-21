@@ -1,3 +1,10 @@
+const inquiryTierLabel = (v) => {
+  const s = String(v || "");
+  if (/^Yes - 5,000\+/.test(s)) return " [A: sells 5,000+ sets/yr]";
+  if (/^Yes - under/.test(s)) return " [B: sells <5,000 sets/yr]";
+  if (/^Not yet/.test(s)) return " [C: not selling yet]";
+  return "";
+};
 // Visit trail for inquiries: kept only in this tab (sessionStorage), sent only if the visitor submits the inquiry form.
 const visitTrailKey = "dudubao_visit_trail_v1";
 const readVisitTrail = () => {
@@ -884,7 +891,7 @@ if (form && statusMessage) {
     const inquirySubject = /\beducation\b/i.test(String(formData.get("_subject") || ""))
       ? "New DUDUBAO education inquiry"
       : "New DUDUBAO inquiry";
-    formData.set("_subject", `${inquirySubject} [${reference}]`);
+    formData.set("_subject", `${inquirySubject} [${reference}]${inquiryTierLabel(formData.get("magnetic-tile-sales"))}`);
     formData.set("_url", `${window.location.origin}${window.location.pathname}`);
     const visitTrail = readVisitTrail();
     if (visitTrail) {

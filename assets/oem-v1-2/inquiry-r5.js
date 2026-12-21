@@ -773,7 +773,9 @@ if (form && statusMessage) {
     let serviceAccepted = false;
 
     formData.set("inquiry-reference", reference);
-    formData.set("_subject", `New DUDUBAO inquiry [${reference}]`);
+    const tierValue = String(formData.get("magnetic-tile-sales") || "");
+    const tierTag = /^Yes - 5,000\+/.test(tierValue) ? " [A: sells 5,000+ sets/yr]" : /^Yes - under/.test(tierValue) ? " [B: sells <5,000 sets/yr]" : /^Not yet/.test(tierValue) ? " [C: not selling yet]" : "";
+    formData.set("_subject", `New DUDUBAO inquiry [${reference}]${tierTag}`);
     formData.set("_url", `${window.location.origin}${window.location.pathname}`);
     try {
       const trail = JSON.parse(window.sessionStorage.getItem("dudubao_visit_trail_v1") || "null");
