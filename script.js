@@ -1,3 +1,28 @@
+// Visit trail for inquiries: kept only in this tab (sessionStorage), sent only if the visitor submits the inquiry form.
+const visitTrailKey = "dudubao_visit_trail_v1";
+const readVisitTrail = () => {
+  try {
+    const t = JSON.parse(window.sessionStorage.getItem(visitTrailKey) || "null");
+    return t && Array.isArray(t.pages) ? t : null;
+  } catch { return null; }
+};
+try {
+  let t = readVisitTrail();
+  if (!t) {
+    let source = "direct";
+    try {
+      const r = document.referrer ? new URL(document.referrer) : null;
+      if (r && r.hostname !== window.location.hostname) source = r.hostname;
+    } catch {}
+    const utm = new URLSearchParams(window.location.search).get("utm_source");
+    if (utm) source = `${source} (utm: ${utm.slice(0, 40)})`;
+    t = { source, pages: [] };
+  }
+  const path = window.location.pathname || "/";
+  if (t.pages[t.pages.length - 1] !== path) t.pages = [...t.pages, path].slice(-20);
+  window.sessionStorage.setItem(visitTrailKey, JSON.stringify(t));
+} catch {}
+
 const form = document.querySelector("[data-placeholder-form]");
 const statusMessage = document.querySelector("[data-form-status]");
 const formSubmitEndpoint = "https://formsubmit.co/ajax/ryan@dudubao.net";
@@ -861,6 +886,11 @@ if (form && statusMessage) {
       : "New DUDUBAO inquiry";
     formData.set("_subject", `${inquirySubject} [${reference}]`);
     formData.set("_url", `${window.location.origin}${window.location.pathname}`);
+    const visitTrail = readVisitTrail();
+    if (visitTrail) {
+      formData.set("came-from", visitTrail.source);
+      formData.set("pages-viewed", visitTrail.pages.join(" > "));
+    }
 
     inquiryInFlight = true;
     const timeoutId = window.setTimeout(() => controller.abort(), requestTimeoutMs);
